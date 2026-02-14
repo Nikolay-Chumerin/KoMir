@@ -4,7 +4,10 @@
 # ============================================================
 
 CC       = cc
-LLVM_CONFIG ?= llvm-config
+LLVM_CONFIG ?= $(shell \
+  for cfg in llvm-config llvm-config-20 llvm-config-19 llvm-config-18 llvm-config-17 llvm-config-16 llvm-config-15; do \
+    if command -v $$cfg >/dev/null 2>&1; then echo $$cfg; break; fi; \
+  done)
 
 # Флаги LLVM
 LLVM_CFLAGS  = $(shell $(LLVM_CONFIG) --cflags)
