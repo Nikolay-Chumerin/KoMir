@@ -10,7 +10,7 @@
 - LLVM 15+ с dev-пакетами (`llvm-18-dev` на Ubuntu/Debian)
 - GNU Make
 
-### Команды
+### Команды (Linux / macOS)
 
 ```bash
 make            # собрать компилятор
@@ -20,6 +20,46 @@ make run        # собрать и запустить examples/hello.km
 make emit-ir    # показать LLVM IR для examples/hello.km
 make help       # справка по целям Makefile
 ```
+
+### Сборка под Windows
+
+#### Вариант 1: MSYS2 (рекомендуется)
+
+1. Установите [MSYS2](https://www.msys2.org/)
+2. Откройте терминал **MSYS2 UCRT64** и установите зависимости:
+
+```bash
+pacman -S mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-llvm mingw-w64-ucrt-x86_64-clang make
+```
+
+3. Соберите компилятор:
+
+```bash
+make
+```
+
+#### Вариант 2: WSL (Windows Subsystem for Linux)
+
+1. Установите WSL через PowerShell:
+
+```powershell
+wsl --install
+```
+
+2. В терминале WSL установите зависимости (Ubuntu):
+
+```bash
+sudo apt update
+sudo apt install build-essential llvm-18-dev
+```
+
+3. Соберите компилятор:
+
+```bash
+make
+```
+
+> **Примечание:** При сборке через WSL компилятор работает в Linux-окружении внутри Windows. Для получения нативного `.exe` используйте MSYS2.
 
 ## Использование
 
