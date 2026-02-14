@@ -5,3 +5,5 @@ komirc
 *.bc
 *.s
 a.out
+
+bin/
